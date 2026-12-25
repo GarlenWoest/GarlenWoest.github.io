@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apple memo by Garlen Woest</title>
+<meta name="description" content="Apple at $346: a great company at a price my model can't explain. A short memo by Garlen Woest.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1916);--ink:light-dark(#12231f,#eef5f1);--soft:light-dark(#4b5f59,#a9bdb6);--line:light-dark(#d5dedb,#2a3f39);--sal:light-dark(#ff8a66,#e8714d);--tint:light-dark(#ffe6dd,#2b211d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Rethink Sans",system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:28px 20px 72px}h1{font-size:clamp(32px,5.5vw,46px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:36px 0 12px;text-wrap:balance}h2{font-size:24px;line-height:1.2;margin:40px 0 8px}p{margin:0 0 14px}
+a{color:inherit;text-underline-offset:3px;font-weight:700}.meta,.note{color:var(--soft);font-size:15px}
+.call{background:var(--sal);color:#12231f;border-radius:18px;padding:22px 24px;margin:26px 0 34px}.call b{display:block;font-size:22px;line-height:1.25;margin-bottom:6px}
+.r{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:center;margin:14px 0}.t{position:relative;height:34px;background:var(--tint);border-radius:8px}.t i{position:absolute;top:0;bottom:0;background:var(--sal);border-radius:8px}.t u{position:absolute;top:-6px;bottom:-6px;left:86.4%;width:3px;background:var(--ink)}.t span{position:absolute;inset:0;display:flex;align-items:center;font-size:14px;font-weight:700;color:#12231f;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:14px 0}td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}td:last-child{text-align:right;font-weight:700;padding-left:16px}li{margin-bottom:8px}ul{padding-left:20px;margin:0 0 14px}
+@media(max-width:560px){.r{grid-template-columns:1fr;gap:4px}}@media print{.back{display:none}main{padding:0}.call,.t,.t i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><main>
+<a class="back" href="index.html#apple">Back to the portfolio</a>
+<h1>Apple at $346: a great company at a price my model can't explain</h1>
+<p class="meta">Garlen Woest, December 2026. Based on Apple's annual report for the year ending September 26, 2026. Market data from December 24, 2026.</p>
+<div class="call"><b>I would not buy at this price, and I would not bet against it either.</b>My base case is $134 per share. Even generous peer multiples stop at $245. The gap comes down to one question: how long can Apple keep growing like it did last year?</div>
+<h2>What it could be worth</h2>
+<div class="r"><div>My DCF</div><div class="t"><i style="left:29%;width:10.4%"></i><u></u><span style="padding-left:41%"><em style="font-style:normal;color:var(--ink)">$116 to $158</em></span></div></div>
+<div class="r"><div>Peer multiples</div><div class="t"><i style="left:34.6%;width:26.6%"></i><u></u><span style="left:34.6%;width:26.6%;right:auto;justify-content:center">$138 to $245</span></div></div>
+<p class="note">The line marks the market price of $346. The DCF range is the middle 80% of 10,000 simulations. Peers: Microsoft, Alphabet, Meta, HP and Dell.</p>
+<h2>What I assumed</h2>
+<table><tr><td>Revenue last year</td><td>$479B, up 15%</td></tr><tr><td>Sales growth in my model</td><td>5.0%, fading to 2.5%</td></tr><tr><td>Operating margin</td><td>32.2%, three-year average</td></tr><tr><td>Discount rate</td><td>9.8%</td></tr><tr><td>Cash and securities minus debt</td><td>$57B net cash</td></tr></table>
+<p>The growth number is cautious on purpose. It is Apple's average over four years, not last year's 15%. One strong year is not a trend.</p>
+<h2>The number that matters</h2>
+<p>With my cash flows, today's price only works at a discount rate of about 5.3%. A 10-year US Treasury pays 5.0%. So either Apple is almost as safe as the US government, or buyers expect much more growth than I do. I think it is the second one.</p>
+<h2>Where I could be wrong</h2>
+<ul><li><b>Growth.</b> If 15% lasts for several years, my base case is far too low.</li><li><b>The method.</b> A five-year DCF undervalues companies that keep compounding for decades. Apple has done that before.</li><li><b>Buybacks.</b> The share count fell from 16.3B to 14.7B in four years, and my model gives no credit for more of that.</li></ul>
+<h2>What would change my mind</h2>
+<ul><li>A second year of double-digit growth without a drop in margins</li><li>Lower interest rates, which close part of the gap</li><li>A price closer to $245, where peers would at least agree</li></ul>
+<p class="note">A student exercise, not investment advice. The full model and its data are on <a href="https://github.com/GarlenWoest/equitylens">GitHub</a>.</p>
+</main></body></html>
