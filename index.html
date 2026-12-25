@@ -110,7 +110,7 @@ nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:clamp(28px,5vw,64px);
 <h2>A Bloomberg terminal was over budget, so I'm building my own</h2>
 <p>It pulls market news, economic releases, company filings and central bank calendars into one place, then tells me what changed and why it matters. It runs on my Mac. The fan has opinions about this.</p>
 <picture><source media="(max-width:600px)" srcset="terminal-phone.png" width="450" height="356"><img src="terminal.png" width="1254" height="318" alt="Bar chart from the terminal comparing the first, second and third estimates of monthly US job growth"></picture>
-<p class="cap">Real screen from the terminal: how much US job numbers change after the headline. Source: U.S. Bureau of Labor Statistics.</p>
+<p class="cap">Real screen from the terminal: how much US job numbers change after the headline, in thousands of jobs. Source: U.S. Bureau of Labor Statistics.</p>
 <div class="duo">
 <div><h3>News that shows its source</h3><p>Click any number and see who published it, when, and whether it was revised later. If data is missing or old, the terminal says so instead of guessing.</p></div>
 <div><h3>Social media, with trust issues</h3><p>I built readers for X, Bluesky and Telegram channels. Every post counts as unverified until an official source confirms it, and X accounts get scored on speed and false alarms. Built and tested.</p></div>
@@ -131,7 +131,7 @@ nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:clamp(28px,5vw,64px);
 </style>
 <section class="band val" id="apple"><div class="in">
 <h2>My model says Apple is worth $134. Prove me wrong.</h2>
-<p>This is EquityLens, my valuation tool, cut down to three sliders. It starts with my numbers, taken from Apple's 2026 annual report. Try to get to the market price.</p>
+<p>This is EquityLens, my valuation tool, cut down to three sliders. It starts with my assumptions, built on figures from Apple's 2026 annual report. Try to get to the market price.</p>
 <div class="vg"><div>
 <label for="g">Sales growth next year<output id="go" for="g"></output></label><input id="g" type="range" min="0" max="15" step="0.1" value="5">
 <label for="m">Operating margin<output id="mo" for="m"></output></label><input id="m" type="range" min="20" max="45" step="0.1" value="32.2">
@@ -141,7 +141,7 @@ nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:clamp(28px,5vw,64px);
 <div id="px">$134</div><div>per share, your version</div>
 <div class="bar"><i id="fill"></i><u></u></div><div class="mk">Market: $346</div>
 <p id="vs" aria-live="polite"></p></div></div>
-<p class="note">A cautious model on purpose: growth fades to 2.5% within five years. Most of the gap comes from the discount rate. At 9.8%, even the highest growth and margin here only get you to $228. Market price from December 24, 2026. Same inputs as the full model on GitHub. Not investment advice.</p>
+<p class="note">A cautious model on purpose: growth fades to 2.5% within five years. Most of the gap comes from the discount rate. At 9.8%, even the highest growth and margin here only get you to about $230. Market price from December 24, 2026. Same inputs as the full model on GitHub. Not investment advice.</p>
 </div></section>
 
 <style>
