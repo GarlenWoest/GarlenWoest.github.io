@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sponsor Finder</title><meta name="description" content="Search which US employers sponsor H-1B visas for data, finance and consulting jobs, from 553,859 US Labor Department filings.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{--ink:#12231f;--sal:#ff8a66;--tint:#fde6dc;--soft:#4e5f5a;--line:#d9dedc}
+*{box-sizing:border-box}body{margin:0;font:400 17px/1.55 "Rethink Sans",system-ui,sans-serif;color:var(--ink);background:#fff}
+.in{max-width:1080px;margin:auto;padding:0 20px}header{background:var(--sal);padding:44px 0 36px}h1{font-size:clamp(36px,6vw,60px);line-height:1.05;letter-spacing:-.03em;margin:14px 0 14px;font-weight:800}
+header p{max-width:60ch;margin:0}a{color:inherit}form{display:grid;grid-template-columns:2fr 1fr 1.3fr;gap:14px;margin-top:28px}label{font-weight:700;font-size:15px}
+select,input{display:block;width:100%;height:48px;margin-top:6px;padding:0 14px;border:2px solid var(--ink);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.sum{margin:32px 0 10px;font-size:20px;font-weight:700}.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:11px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:14px;color:var(--soft);border-bottom:2px solid var(--ink)}
+th:nth-child(1),td:nth-child(1){text-align:left;white-space:normal;font-weight:700;min-width:190px}td small{display:block;font-weight:400;color:var(--soft)}
+.notes{background:var(--tint);margin-top:44px;padding:32px 0}.notes h2{margin:0 0 10px;font-size:26px;letter-spacing:-.02em}.notes li{margin:6px 0}footer{padding:26px 0 44px;color:var(--soft);font-size:15px}
+@media(max-width:640px){form{grid-template-columns:1fr 1fr}form label:first-child{grid-column:1/-1}}
+</style></head><body>
+<header><div class="in"><a href="https://garlenwoest.github.io">Garlen Woest</a><h1>Who actually sponsors?</h1>
+<p>Most US job ads don't say if the company sponsors visas. The government knows, because employers have to file for it. Search all FY2026 filings for data, finance and consulting jobs.</p>
+<form onsubmit="return false"><label>Job family<select id="f"></select></label><label>State<select id="s"></select></label><label>Minimum yearly pay ($)<input id="w" inputmode="numeric" placeholder="any"></label></form></div></header>
+<main class="in"><p class="sum" id="sum" aria-live="polite">Loading 66,941 filings...</p><div class="wrap"><table id="t" hidden><thead><tr><th>Employer</th><th>Filings</th><th>For new hires</th><th>Median pay</th><th>Wage level II+</th></tr></thead><tbody></tbody></table></div></main>
+<section class="notes"><div class="in"><h2>How to read this</h2><ul>
+<li>A filing means the employer planned to sponsor someone for that job. It doesn't prove the visa was approved.</li>
+<li>Internships are not in this data, because CPT and OPT don't need this filing. A long history is still a good sign.</li>
+<li>Level II and higher get more entries in the new weighted H-1B lottery.</li>
+<li>"May skip the lottery" is a guess from the name, for example a university or hospital.</li></ul></div></section>
+<footer class="in">Data: US Department of Labor, LCA disclosure files, October 2025 to September 2026. 553,859 filings, 66,941 kept after cleaning. <a href="https://github.com/GarlenWoest/garlenwoest.github.io/tree/main/sponsor-finder">Code and method</a>. Not legal advice.</footer>
+<script>
+const $=i=>document.getElementById(i),n=x=>x.toLocaleString('en-US');let D;
+const med=a=>{a.sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+function run(){
+  const f=+$('f').value,s=+$('s').value,raw=$('w').value.replace(/[$,\s]/g,''),min=raw===''?0:Number(raw);
+  if(!(min>=0)){$('sum').textContent='Type the pay as a number, like 65000.';$('t').hidden=true;return}
+  const g=new Map();let hits=0;
+  for(let i=0;i<D.e.length;i++){if((f>=0&&D.f[i]!==f)||(s>=0&&D.s[i]!==s)||D.w[i]<min)continue;hits++;let o=g.get(D.e[i]);if(!o)g.set(D.e[i],o={id:D.e[i],w:[],nw:0,k:0,h:0});o.w.push(D.w[i]);o.nw+=D.n[i];if(D.l[i]){o.k++;if(D.l[i]>1)o.h++}}
+  const top=[...g.values()].sort((a,b)=>b.w.length-a.w.length||a.id-b.id).slice(0,25),b=$('t').tBodies[0];b.textContent='';$('t').hidden=!top.length;
+  $('sum').textContent=hits?`${n(hits)} filings from ${n(g.size)} employers`+(g.size>25?'. Here are the top 25.':'.'):'No matches. Try a lower salary or another state.';
+  for(const o of top){const r=b.insertRow();const c=r.insertCell();c.textContent=D.names[o.id];if(D.exempt[o.id]){const m=document.createElement('small');m.textContent='may skip the lottery';c.append(m)}
+    for(const x of [n(o.w.length),n(o.nw),'$'+n(Math.round(med(o.w))),o.k?Math.round(100*o.h/o.k)+'%':'n/a'])r.insertCell().textContent=x}}
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;$('f').add(new Option('All three',-1));d.families.forEach((x,i)=>$('f').add(new Option(x,i)));$('s').add(new Option('All states',-1));d.states.forEach((x,i)=>$('s').add(new Option(x,i)));
+  $('s').value=d.states.indexOf('OH');for(const i of'fsw')$(i).addEventListener('input',run);run()}).catch(()=>$('sum').textContent='The data did not load. Please reload the page.');
+</script></body></html>
